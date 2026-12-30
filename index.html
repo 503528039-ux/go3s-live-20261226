@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GO 3S 演出视频 · 2026-12-26</title>
+  <style>
+    :root {
+      --bg: #141413;
+      --surface: #1e1e1c;
+      --surface-hover: #282825;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f1ec;
+      --muted: #a19e96;
+      --accent: #e8e2d5;
+      --accent-text: #141413;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .player-card { background: #000; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 48px rgba(0,0,0,0.45); }
+    video { display: block; width: 100%; max-height: 68vh; background: #000; }
+    .now-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; background: var(--surface); border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .now-title { font-size: 16px; font-weight: 600; }
+    .now-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .btn:hover { opacity: 0.9; }
+    .list { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .item { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; text-align: left; color: inherit; }
+    .item:hover { background: var(--surface-hover); }
+    .item.active { border-color: rgba(232,226,213,0.55); background: var(--surface-hover); }
+    .item-name { font-size: 15px; font-weight: 500; }
+    .item-artist { font-size: 12px; color: var(--muted); }
+    .item-info { font-size: 12px; color: var(--muted); opacity: 0.85; margin-top: 2px; }
+    .tip { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>GO 3S 演出视频 · 2026-12-26</h1>
+      <div class="meta">共 6 首 · 4K H.265 · 在线播放 &amp; 下载</div>
+    </header>
+    <div class="player-card">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div class="now-bar">
+        <div>
+          <div class="now-title" id="nowTitle"></div>
+          <div class="now-sub" id="nowSub"></div>
+        </div>
+        <a class="btn" id="downloadBtn" href="#" download>下载此首视频</a>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="tip">在线播放如遇加载卡顿，可直接点击「下载此首视频」保存到本地观看。</div>
+  </div>
+  <script>
+    const VIDEOS = [
+      {
+            "label": "Happy",
+            "artist": "Pharrell Williams",
+            "file": "01_Happy.mp4",
+            "size": "289.7 MB",
+            "meta": "3840×2160 · 29.97fps · 04:03",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/01_Happy.mp4"
+      },
+      {
+            "label": "Treasure",
+            "artist": "Bruno Mars",
+            "file": "02_Treasure.mp4",
+            "size": "232.4 MB",
+            "meta": "3840×2160 · 29.97fps · 03:14",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/02_Treasure.mp4"
+      },
+      {
+            "label": "Go Your Own Way",
+            "artist": "Fleetwood Mac",
+            "file": "03_Go_Your_Own_Way.mp4",
+            "size": "113.5 MB",
+            "meta": "3840×2160 · 29.97fps · 01:35",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/03_Go_Your_Own_Way.mp4"
+      },
+      {
+            "label": "Keep On Running",
+            "artist": "The Spencer Davis Group",
+            "file": "04_Keep_On_Running.mp4",
+            "size": "93.7 MB",
+            "meta": "3840×2160 · 29.97fps · 01:19",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/04_Keep_On_Running.mp4"
+      },
+      {
+            "label": "Flowers",
+            "artist": "Miley Cyrus",
+            "file": "05_Flowers.mp4",
+            "size": "86.1 MB",
+            "meta": "3840×2160 · 29.97fps · 01:12",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/05_Flowers.mp4"
+      },
+      {
+            "label": "Bad Habits",
+            "artist": "Ed Sheeran",
+            "file": "06_Bad_Habits.mp4",
+            "size": "102.9 MB",
+            "meta": "3840×2160 · 29.97fps · 01:26",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/06_Bad_Habits.mp4"
+      }
+];
+    const player = document.getElementById("player");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowSub = document.getElementById("nowSub");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const listEl = document.getElementById("list");
+    function select(idx) {
+      const v = VIDEOS[idx];
+      player.src = v.url;
+      nowTitle.textContent = v.label;
+      nowSub.textContent = `${v.artist} · ${v.file} · ${v.size} · ${v.meta}`;
+      downloadBtn.href = v.url;
+      downloadBtn.setAttribute("download", v.file);
+      document.querySelectorAll(".item").forEach((el, i) => el.classList.toggle("active", i === idx));
+    }
+    VIDEOS.forEach((v, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "item";
+      btn.innerHTML = `<div class="item-name">${idx + 1}. ${v.label}</div><div class="item-artist">${v.artist}</div><div class="item-info">${v.size} · ${v.meta}</div>`;
+      btn.onclick = () => select(idx);
+      listEl.appendChild(btn);
+    });
+    if (VIDEOS.length) select(0);
+  </script>
+</body>
+</html>
