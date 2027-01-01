@@ -48,7 +48,7 @@
   <div class="wrap">
     <header>
       <h1>GO 3S 演出视频 · 2026-12-26</h1>
-      <div class="meta">共 6 首 · 4K H.265 · 在线播放 &amp; 下载</div>
+      <div class="meta">共 10 段 · 4K H.265 · 在线播放 &amp; 下载</div>
     </header>
     <div class="player-card">
       <video id="player" controls playsinline preload="metadata"></video>
@@ -57,14 +57,22 @@
           <div class="now-title" id="nowTitle"></div>
           <div class="now-sub" id="nowSub"></div>
         </div>
-        <a class="btn" id="downloadBtn" href="#" download>下载此首视频</a>
+        <a class="btn" id="downloadBtn" href="#" download>下载此段视频</a>
       </div>
     </div>
     <div class="list" id="list"></div>
-    <div class="tip">在线播放如遇加载卡顿，可直接点击「下载此首视频」保存到本地观看。</div>
+    <div class="tip">在线播放如遇加载卡顿，可直接点击「下载此段视频」保存到本地观看。</div>
   </div>
   <script>
     const VIDEOS = [
+      {
+            "label": "试音 / 调音",
+            "artist": "A01 · 05:18–07:00",
+            "file": "VID_20261226_A01_0518-0700.mp4",
+            "size": "121.9 MB",
+            "meta": "3840×2160 · 29.97fps · 01:42",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/VID_20261226_A01_0518-0700.mp4"
+      },
       {
             "label": "Happy",
             "artist": "Pharrell Williams",
@@ -112,6 +120,30 @@
             "size": "102.9 MB",
             "meta": "3840×2160 · 29.97fps · 01:26",
             "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/06_Bad_Habits.mp4"
+      },
+      {
+            "label": "器乐合奏",
+            "artist": "A08 · 37:20–42:05",
+            "file": "VID_20261226_A08_3720-4205.mp4",
+            "size": "340.1 MB",
+            "meta": "3840×2160 · 29.97fps · 04:45",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/VID_20261226_A08_3720-4205.mp4"
+      },
+      {
+            "label": "中场聊天与伴奏 1",
+            "artist": "A09 · 42:12–43:40",
+            "file": "VID_20261226_A09_4212-4340.mp4",
+            "size": "105.4 MB",
+            "meta": "3840×2160 · 29.97fps · 01:28",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/VID_20261226_A09_4212-4340.mp4"
+      },
+      {
+            "label": "中场聊天与伴奏 2",
+            "artist": "A10 · 43:41–47:05",
+            "file": "VID_20261226_A10_4341-4705.mp4",
+            "size": "245.2 MB",
+            "meta": "3840×2160 · 29.97fps · 03:24",
+            "url": "https://archie2026-1421172566.cos.ap-guangzhou.myqcloud.com/share/go3s-live-529f28d11d81/VID_20261226_A10_4341-4705.mp4"
       }
 ];
     const player = document.getElementById("player");
